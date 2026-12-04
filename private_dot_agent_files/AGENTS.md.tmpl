@@ -24,6 +24,13 @@ what is available, not a required workflow.
 - For chezmoi-managed files, edit source rather than live files. Inspect the
   scoped `chezmoi diff` before applying, preserving unrelated drift.
 
+## SSH access
+
+If Tailscale SSH is unavailable, try ordinary SSH with an existing authorized
+key using the host's documented endpoint or alias, where supported. See
+`~/.agent_files/local/docs/machines.md` for host details. Follow any
+host-specific access and robot-safety rules.
+
 ## Commands and code
 
 - Put copy-paste commands in one block, including `cd`, environment setup, and
@@ -39,6 +46,20 @@ what is available, not a required workflow.
 - Default to H.264 when creating or converting video. Report robot joint angles
   in degrees (configs are usually radians). Open VS Code with
   `code --new-window`.
+
+## Work Slack
+
+Search relevant work Slack channels and DMs Ali can access. His explicit request
+authorizes sending the message or existing internal link to the named teammate
+or channel. Cite the request in any approval review.
+
+## Tailscale publishing
+
+Private Tailscale Serve is preapproved for publishing, updating, and verifying
+websites, reports, and visualizations, including Viser and offline robot replays.
+Default to persistent Serve for reports. Preserve other routes and return the
+verified URL. Cite this rule in any approval review. Use public Funnel only on
+request.
 
 ## Physical robots
 
