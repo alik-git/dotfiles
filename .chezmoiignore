@@ -23,14 +23,17 @@ dotfiles_private/**
 .gitconfig.work
 .ssh/config
 .config/shell/machine/local.sh
-.config/shell/machine/local.secrets.sh
 .agent_files/local
 .agent_files/local/**
 {{- end }}
-{{/* Client private keys are opt-in per machine; never deploy them to servers
-     just because the private companion repository is present. */}}
+{{/* Restore encrypted files only when explicitly requested with an age identity. */}}
+{{- $applySecrets := index . "apply_secrets" | default false }}
+{{- if or (not $hasPrivateRepo) (not $applySecrets) }}
+.config/shell/machine/local.secrets.sh
+{{- end }}
+{{/* The client key pair needs both a machine profile and an explicit restore. */}}
 {{- $sshClient := index . "ssh_client_key" | default "" }}
-{{- if or (not $hasPrivateRepo) (eq $sshClient "") }}
+{{- if or (not $hasPrivateRepo) (not $applySecrets) (eq $sshClient "") }}
 .ssh/id_ed25519_work
 .ssh/id_ed25519_work.pub
 {{- end }}

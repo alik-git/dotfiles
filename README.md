@@ -83,6 +83,20 @@ not depend on a stored key. Never include the key in shell commands, logs, or Gi
 (`dotfiles_private/machines.reference.yaml` is only a human inventory — chezmoi
 does not load it; this local config is the source of truth.)
 
+Normal updates skip the shell credentials and SSH client key backups. For an
+explicit restore, use a temporary copy of your chezmoi config with
+`encryption = "age"` and `[age] identity` pointing to the temporary identity
+file from the password manager. Apply only the file you need:
+
+```bash
+chezmoi --config "$RESTORE_CONFIG" --override-data '{"apply_secrets":true}' \
+  apply ~/.config/shell/machine/local.secrets.sh
+```
+
+Use the same option and target the `~/.ssh/id_ed25519_work` key pair to restore
+that backup on a machine with `ssh_client_key` set. Remove the temporary
+identity and config afterward.
+
 ### Machine role
 
 `machine_class` selects work or personal configuration. `machine_role` selects
