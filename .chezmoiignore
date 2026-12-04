@@ -21,10 +21,6 @@ dotfiles_private/**
 {{- if not $hasPrivateRepo }}
 .codex/config.toml
 .gitconfig.work
-.local/bin/jira-rest
-.local/bin/jira-web-link
-.local/lib/jira_rest.py
-.local/lib/jira_web_link.py
 .ssh/config
 .config/shell/machine/local.sh
 .config/shell/machine/local.secrets.sh
