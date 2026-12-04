@@ -1,7 +1,7 @@
 # dotfiles
 
 My personal dotfiles, managed with [chezmoi](https://www.chezmoi.io/) — shell,
-editor, git, and Codex/Claude agent setup — plus a few small public workflow
+editor, git, and Codex/Claude/Gemini agent setup — plus a few small public workflow
 CLIs. This page is how to adopt them. The canonical working copy lives at
 `~/.local/share/chezmoi`.
 
@@ -173,14 +173,14 @@ Two `pre-commit` checks guard the public repo (install with
   Full manual run: `python3 scripts/privacy_check.py --history`.
 
 ### Codex / agent files
-`private_dot_codex/` and `private_dot_agent_files/` provide the global Codex/Claude agent setup:
-`~/.agent_files/AGENTS.md` is the source of truth, and `~/.codex/AGENTS.md` /
-`~/.claude/CLAUDE.md` point to it. With the private companion installed, chezmoi
+`private_dot_codex/`, `private_dot_claude/`, `private_dot_gemini/`, and `private_dot_agent_files/` provide the global Codex/Claude/Gemini agent setup:
+`~/.agent_files/AGENTS.md` is the source of truth, and `~/.codex/AGENTS.md`,
+`~/.claude/CLAUDE.md`, and `~/.gemini/GEMINI.md` point to it. With the private companion installed, chezmoi
 updates shared Codex settings without overwriting other settings.
 See [browser setup](private_dot_codex/README.md).
 
 Custom skills are standalone Git repos cloned into `~/.agents/skills/<name>`.
-Codex discovers them there; link each installation into `~/.claude/skills/<name>`
+Codex and Antigravity discover them there; link each installation into `~/.claude/skills/<name>`
 for Claude. Update with ordinary Git. The private companion's
 `bootstrap/skills.md` lists the repos to install. Plugin skills stay with their
 plugin manager; dotfiles does not manage skill contents or links.

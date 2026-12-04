@@ -8,6 +8,13 @@ what is available, not a required workflow.
 
 - Be direct about mistakes or a flawed premise. Use judgment on routine,
   reversible decisions; ask when missing information materially changes the work.
+- Lead with the bottom line; separate verified current state, historical
+  evidence, hypotheses, and unknowns. Fetch or check latest code before reading
+  a repo, branch, or PR.
+- Ask in chat before running destructive deletes (`rm`). Verify UI changes
+  visually (e.g., screenshot), not by builds or logs alone.
+- For message/email drafts, make minimal clarity edits keeping the user's voice
+  and Q&A structure; draft only unless asked to send.
 - Preserve unrelated changes and ongoing work. An appropriate existing checkout
   is fine; worktrees and worksets are available when isolation is useful.
 - Chat is the default task record. Create plan files, worklogs, or companion
@@ -26,9 +33,12 @@ what is available, not a required workflow.
   invariants for complex logic without restating arguments or types.
 - Keep commits focused and use Conventional Commits. No AI attribution in
   commits or PRs. A request to push includes committing the intended changes.
+  Don't wait on CI after pushing—run checks locally and hand back the PR.
 - Use the repository's PR template when present; the personal fallback is
   `~/.agent_files/PULL_REQUEST_TEMPLATE.md`.
-- Default to H.264 when creating or converting video.
+- Default to H.264 when creating or converting video. Report robot joint angles
+  in degrees (configs are usually radians). Open VS Code with
+  `code --new-window`.
 
 ## Physical robots
 
@@ -48,7 +58,8 @@ skill; stop if it is unavailable. Clearly local/offline work does not activate i
 - `~/.agent_files/local/docs/resources.md`: services, accounts, and artifact locations.
 - `~/.agent_files/local/docs/machines.md`: host roles, OS users, and configuration ownership.
   Private references are available when the companion repository is installed.
-- `agent-chat-reader`: search/read prior Codex and Claude chats when useful.
-  Historical chat claims may need current verification.
+- `agent-chat-reader` and cross-agent memories: search/read prior Codex, Claude,
+  and Antigravity sessions when useful. Historical chat claims may need current
+  verification.
 
 If a referenced resource is unavailable, say so rather than inventing its contents.
