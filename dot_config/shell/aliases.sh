@@ -5,6 +5,7 @@ alias spl='shpool list'
 alias pqst='pueue status columns=id,status,label,start,end'
 alias qs='quick-status'
 alias ca='conda activate'
+alias glogin='gcloud auth login --no-launch-browser'
 alias updatecodex='npm install -g @openai/codex@latest'
 
 spa() {
