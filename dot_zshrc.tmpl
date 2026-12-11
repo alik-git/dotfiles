@@ -4,6 +4,9 @@ case $- in
       *) return;;
 esac
 
+# Keep the first occurrence when startup files re-add a directory.
+typeset -U path PATH
+
 if [ -f "$HOME/.config/shell/shared.sh" ]; then
     . "$HOME/.config/shell/shared.sh"
 fi
@@ -33,3 +36,8 @@ if [[ ! -o login ]]; then
     _load_layer "$HOME/.config/shell/machine/local.secrets.sh"
 fi
 unset -f _load_layer
+
+# Keep the managed Codex wrapper first, as in login-only shells.
+if [[ -f "$HOME/.codex/packages/app-server-daemon/use-managed-cli" && -x "$HOME/.local/bin/codex" ]]; then
+    path=("$HOME/.local/bin" "${path[@]}")
+fi

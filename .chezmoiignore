@@ -128,3 +128,8 @@ Library/Application Support/Code/**
 {{- if eq (index . "machine_role" | default "workstation") "compute" }}
 .agent_files/local/docs/google_cloud_services_setup.md
 {{- end }}
+
+{{/* Select the managed Codex runtime only on explicitly opted-in hosts. */}}
+{{- if not (stat (joinPath .chezmoi.destDir ".codex" "packages" "app-server-daemon" "use-managed-cli")) }}
+.local/bin/codex
+{{- end }}

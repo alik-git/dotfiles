@@ -1,19 +1,12 @@
 # Shared aliases and shell functions.
 
-alias spp='shpool'
-alias spl='shpool list'
-alias pqst='pueue status columns=id,status,label,start,end'
 alias qs='quick-status'
-alias ca='conda activate'
 alias glogin='gcloud auth login --no-launch-browser'
-alias updatecodex='npm install -g @openai/codex@latest'
-
-spa() {
-    if type _work_machine_refresh_stable_ssh_auth_sock >/dev/null 2>&1; then
-        _work_machine_refresh_stable_ssh_auth_sock >/dev/null 2>&1 || true
-    fi
-    command shpool attach "$@"
-}
+if [ -f "$HOME/.codex/packages/app-server-daemon/use-managed-cli" ]; then
+    unalias updatecodex 2>/dev/null || true
+else
+    alias updatecodex='npm install -g @openai/codex@latest'
+fi
 
 pop() {
     local rc_file="${ALI_SHELL_RC:-$HOME/.bashrc}"

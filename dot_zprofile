@@ -1,5 +1,8 @@
 # ~/.zprofile: executed by zsh(1) for login shells.
 
+# Keep the first occurrence when startup files re-add a directory.
+typeset -U path PATH
+
 if [ -f "$HOME/.profile" ]; then
     . "$HOME/.profile"
 fi
