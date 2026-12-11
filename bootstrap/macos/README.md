@@ -39,19 +39,12 @@ Recommended base tools:
 - `fd`
 - `jq`
 - `tmux`
-- `zellij`
 - `nvm`
 - `agent-chat-reader`, `quick-status`, and `workset` (see the root README)
 
-Optional or workflow-dependent tools:
+If you use VS Code, enable its `code` command-line launcher.
 
-- Miniconda or Miniforge, plus `veneer-py`, for projects needing a Conda base
-- VS Code command-line launcher, `code`, when VS Code is installed
-- `shpool`, if supported and useful on the target machine
-
-uv is the usual Python starting point. Conda and veneer remain available for
-projects that need them; the repository's environment configuration determines
-which to use.
+Use uv for Python unless a project specifies another environment manager.
 
 ## Shell
 
