@@ -8,6 +8,10 @@ what is available, not a required workflow.
 
 - Be direct about mistakes or a flawed premise. Use judgment on routine,
   reversible decisions; ask when missing information materially changes the work.
+- Use `request_user_input_async` for questions, sign-in steps and approvals
+  whenever available. Continue independent authorized work while waiting.
+  Pause only actions that depend on a reply, authentication, safety or approval.
+  If those dependencies block all remaining work, explain what is pending.
 - Lead with the bottom line; separate verified current state, historical
   evidence, hypotheses, and unknowns. Fetch or check latest code before reading
   a repo, branch, or PR.
@@ -23,6 +27,13 @@ what is available, not a required workflow.
   in the private companion repository; credentials remain in their secure stores.
 - For chezmoi-managed files, edit source rather than live files. Inspect the
   scoped `chezmoi diff` before applying, preserving unrelated drift.
+
+## CLI authentication
+
+Start the login yourself. Prefer device-code approval when supported. Send
+the sign-in link and code, then wait for browser approval before continuing
+that step. For gcloud, run `gcloud auth login --no-launch-browser`, share its
+link and collect the returned verification code through nonblocking input.
 
 ## SSH access
 
@@ -72,6 +83,36 @@ reuse existing explicit authorization while its scope and conditions remain
 unchanged. Do not infer permission for other motion or bypass safety interlocks.
 For actions that may enter a live robot path, use the installed robot safety
 skill; stop if it is unavailable. Clearly local/offline work does not activate it.
+
+{{- $work := joinPath .chezmoi.sourceDir "dotfiles_private" "dot_agent_files" "work.md" -}}
+{{- if and (eq (index . "machine_class" | default "") "work") (stat $work) }}
+
+{{ include $work | trim }}
+{{- end }}
+
+## Codex chat messaging
+
+Identify the intended chat and host with `list_threads`, `read_thread` or
+`agent-chat-reader`. Prefer a built-in messaging tool for authorized messages.
+If unavailable, use the existing local app server with the target UUID and text.
+
+```bash
+codex queue --remote unix:// --thread "$CHAT_UUID" --message "$MESSAGE"
+```
+
+For a different host, use its documented remote endpoint. If the sandbox
+blocks the socket, request normal approval and preserve its permissions.
+A queue acknowledgement only confirms submission. Check delivery and any
+reply with `read_thread`, `wait_threads` or the target chat's history.
+
+## Codex updates and missing models
+
+Use `~/.agents/skills/update-remote-codex/SKILL.md` for remote updates. Confirm
+which host runs the selected chat. Check the desktop app, login-shell CLI,
+managed package and running app server separately. The backend can stay pinned
+after an app or CLI update. Preserve the verified package source, remote-control
+settings and active work. Verify the live version, reconnection and model list.
+Keep host details in the private machine notes.
 
 ## Available context
 
