@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import json
+import os
 import re
+import stat
 import sys
+from pathlib import Path
 
 MANAGED_TOP_LEVEL = {
     "approval_policy": '"on-request"',
@@ -111,10 +115,42 @@ def set_table(lines: list[str], table: str, keys: dict[str, str]) -> list[str]:
     return lines
 
 
+def local_servers() -> dict[str, dict[str, str]]:
+    """Load optional servers only from this user's private, local URL files."""
+    manifest = Path({{ joinPath .chezmoi.sourceDir "dotfiles_private" "dot_codex" "mcp_servers.json" | toJson }})
+    if not manifest.is_file():
+        return {}
+
+    secrets = Path({{ .chezmoi.destDir | toJson }}) / ".codex" / "secrets"
+    servers = {}
+    for name, spec in json.loads(manifest.read_text()).items():
+        filename = spec["credential_file"]
+        prefix = spec["url_prefix"]
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name) or name == "github":
+            raise ValueError("Invalid or reserved optional server name")
+        valid_filename = re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]*", filename)
+        if not valid_filename or not prefix.startswith("https://"):
+            raise ValueError("Invalid optional server credential specification")
+        secret = secrets / filename
+        try:
+            info = secret.lstat()
+            if not stat.S_ISREG(info.st_mode) or info.st_uid != os.getuid():
+                continue
+            if info.st_mode & 0o077:
+                continue
+            url = secret.read_text().strip()
+        except (OSError, UnicodeError):
+            continue
+        if url.startswith(prefix) and len(url) > len(prefix) and not re.search(r"\s", url):
+            servers[f"mcp_servers.{name}"] = {"url": json.dumps(url)}
+    return servers
+
+
 def main() -> int:
+    """Update managed keys while leaving unrelated settings intact."""
     lines = sys.stdin.readlines()
     lines = set_top_level(lines, MANAGED_TOP_LEVEL)
-    for table, keys in MANAGED_TABLES.items():
+    for table, keys in {**MANAGED_TABLES, **local_servers()}.items():
         lines = set_table(lines, table, keys)
     sys.stdout.writelines(lines)
     return 0
