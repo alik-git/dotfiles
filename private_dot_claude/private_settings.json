@@ -3,7 +3,6 @@
     "defaultMode": "auto"
   },
   "effortLevel": "medium",
-  "advisorModel": "opus",
   "theme": "dark",
   "skipWorkflowUsageWarning": true
 }
