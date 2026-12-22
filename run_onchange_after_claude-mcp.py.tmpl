@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Register private MCP servers with Claude Code from local URL files."""
+# URL file state: {{ range $p := glob (joinPath .chezmoi.destDir ".codex/secrets/*-mcp-url") }}{{ include $p | sha256sum }} {{ end }}
+import json
+import shutil
+import stat
+import subprocess
+from pathlib import Path
+
+MANIFEST = Path({{ joinPath .chezmoi.sourceDir "dotfiles_private/dot_codex/mcp_servers.json" | toJson }})
+SECRETS = Path({{ .chezmoi.destDir | toJson }}) / ".codex" / "secrets"
+
+
+def main() -> None:
+    """Add or refresh each server whose owner-only URL file matches its prefix."""
+    claude = shutil.which("claude")
+    if not claude or not MANIFEST.is_file():
+        return
+    config = Path.home() / ".claude.json"
+    known = json.loads(config.read_text()).get("mcpServers", {}) if config.is_file() else {}
+    for name, spec in json.loads(MANIFEST.read_text()).items():
+        secret = SECRETS / spec["credential_file"]
+        if not secret.is_file() or stat.S_IMODE(secret.lstat().st_mode) & 0o077:
+            continue
+        url = secret.read_text().strip()
+        if not url.startswith(spec["url_prefix"]) or known.get(name, {}).get("url") == url:
+            continue
+        if name in known:
+            subprocess.run([claude, "mcp", "remove", "-s", "user", name], check=True, capture_output=True)
+        server = json.dumps({"type": "http", "url": url})
+        result = subprocess.run([claude, "mcp", "add-json", "-s", "user", name, server], capture_output=True)
+        if result.returncode:
+            raise SystemExit(f"Could not register MCP server {name}")
+
+
+if __name__ == "__main__":
+    main()

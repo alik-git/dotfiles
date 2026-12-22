@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "defaultMode": "auto"
-  },
-  "effortLevel": "medium",
-  "theme": "dark",
-  "skipWorkflowUsageWarning": true
-}
